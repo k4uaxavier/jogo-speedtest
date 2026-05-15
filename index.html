@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Speed Quiz Gamer - V2</title>
+
+<style>
+/* =========================================
+RESET & BASE
+========================================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-y: auto;
+  background: radial-gradient(circle at top, #1e293b, #020617);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* =========================================
+CONTAINER PRINCIPAL
+========================================= */
+.game-container {
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 30px;
+  box-shadow: 0 0 50px rgba(0,0,0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+/* HEADER */
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: bold;
+  color: #38bdf8;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+.info { display: flex; gap: 10px; flex-wrap: wrap; }
+.info-card {
+  min-width: 110px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 10px 15px;
+  text-align: center;
+}
+.info-card span { display: block; opacity: 0.7; font-size: 0.75rem; }
+.info-card strong { font-size: 1.2rem; color: #facc15; }
+
+/* TIMER */
+.timer-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+.timer-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+  transition: width 1s linear;
+}
+
+/* TELAS */
+.start-screen, .quiz-screen { width: 100%; }
+.quiz-screen { display: none; }
+
+.role-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.role-btn, .answer-btn, .restart-btn {
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.role-btn {
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  font-size: 1.1rem;
+  min-height: 100px;
+}
+
+/* PERGUNTA */
+.question {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  margin-bottom: 20px;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.answer-btn {
+  min-height: 140px;
+  border-radius: 20px;
+  font-size: 1.1rem;
+  padding: 20px;
+}
+.answer-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+
+.answer-btn:nth-child(1) { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.answer-btn:nth-child(2) { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+
+/* OVERLAY E SENHA */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  text-align: center;
+  padding: 30px;
+}
+.overlay.active { opacity: 1; pointer-events: all; }
+
+.overlay h2 { font-size: 3rem; color: #22c55e; }
+.overlay p { font-size: 1.2rem; color: #cbd5e1; line-height: 1.5; }
+
+.restart-btn {
+  padding: 15px 40px;
+  border-radius: 12px;
+  background: #22c55e;
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+.senha-destaque {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 15px 30px;
+  background: #facc15;
+  color: #000;
+  font-weight: 900;
+  font-size: 2.5rem;
+  border-radius: 10px;
+  letter-spacing: 3px;
+  text-shadow: none;
+}
+
+/* RESPONSIVIDADE CELULAR */
+@media(max-width: 650px) {
+  body { padding: 10px; }
+  .game-container { padding: 15px; border-radius: 20px; }
+  .answers { grid-template-columns: 1fr; }
+  .answer-btn { min-height: 90px; }
+  .info-card { flex: 1; }
+  .senha-destaque { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="game-container">
+  <div class="header">
+    <div class="logo">⚡ Speed Quiz</div>
+    <div class="info">
+      <div class="info-card"><span>Nível</span><strong id="levelText">1</strong></div>
+      <div class="info-card"><span>Pontos</span><strong id="scoreText">0</strong></div>
+      <div class="info-card"><span>Alvo</span><strong id="requiredText">200</strong></div>
+    </div>
+  </div>
+
+  <div class="timer-container">
+    <div class="timer-bar" id="timerBar"></div>
+  </div>
+
+  <div class="start-screen" id="startScreen">
+    <h1 style="text-align:center; margin-bottom: 20px;">Escolha seu cargo</h1>
+    <div class="role-buttons">
+      <button class="role-btn">👑 Líder</button>
+      <button class="role-btn">⚔️ Membro 1</button>
+      <button class="role-btn">🛡️ Membro 2</button>
+    </div>
+  </div>
+
+  <div class="quiz-screen" id="quizScreen">
+    <div class="question" id="questionText">...</div>
+    <div class="answers">
+      <button class="answer-btn" id="answer1"></button>
+      <button class="answer-btn" id="answer2"></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <h2 id="overlayTitle"></h2>
+  <p id="overlayText"></p>
+  <button class="restart-btn" id="overlayBtn" onclick="location.reload()">Reiniciar</button>
+</div>
+
+<script>
+class SpeedQuiz {
+  constructor() {
+    this.startScreen = document.getElementById("startScreen");
+    this.quizScreen = document.getElementById("quizScreen");
+    this.questionText = document.getElementById("questionText");
+    this.answer1 = document.getElementById("answer1");
+    this.answer2 = document.getElementById("answer2");
+    this.levelText = document.getElementById("levelText");
+    this.scoreText = document.getElementById("scoreText");
+    this.requiredText = document.getElementById("requiredText");
+    this.timerBar = document.getElementById("timerBar");
+    this.overlay = document.getElementById("overlay");
+    this.overlayTitle = document.getElementById("overlayTitle");
+    this.overlayText = document.getElementById("overlayText");
+    this.overlayBtn = document.getElementById("overlayBtn");
+
+    this.levels = [
+      { required: 200, time: 10 },
+      { required: 400, time: 10 },
+      { required: 600, time: 8 },
+      { required: 900, time: 7 },
+      { required: 1200, time: 6 }
+    ];
+
+    this.currentLevel = 0;
+    this.currentQuestionIndex = 0;
+    this.score = 0;
+    this.timer = null;
+    this.selectedRole = "";
+    this.canAnswer = true;
+
+    this.allQuestions = [
+      // Nível 1
+      [{q: "Qual planeta é o vermelho?", a: ["Marte","Júpiter"], c: "Marte"},
+       {q: "2 + 2 é?", a: ["4","22"], c: "4"},
+       {q: "Animal que late?", a: ["Cachorro","Gato"], c: "Cachorro"},
+       {q: "O Sol é uma...?", a: ["Estrela","Planeta"], c: "Estrela"}],
+      // Nível 2
+      [{q: "Linguagem da Web?", a: ["JavaScript","C++"], c: "JavaScript"},
+       {q: "HTML é para...?", a: ["Estrutura","Estilo"], c: "Estrutura"},
+       {q: "CSS é para...?", a: ["Estilo","Lógica"], c: "Estilo"},
+       {q: "Maior oceano?", a: ["Pacífico","Índico"], c: "Pacífico"}],
+      // Nível 3... 
+      [{q: "CPU significa?", a: ["Processamento","Memória"], c: "Processamento"},
+       {q: "RAM é volátil?", a: ["Sim","Não"], c: "Sim"},
+       {q: "1 Byte tem...?", a: ["8 bits","10 bits"], c: "8 bits"},
+       {q: "Criador do JS?", a: ["Brendan Eich","Bill Gates"], c: "Brendan Eich"}],
+      // Nível 4
+      [{q: "Git é para...?", a: ["Versão","Design"], c: "Versão"},
+       {q: "JSON é...?", a: ["Dados","Imagem"], c: "Dados"},
+       {q: "O que é um Loop?", a: ["Repetição","Decisão"], c: "Repetição"},
+       {q: "SQL é para...?", a: ["Banco Dados","Editor Texto"], c: "Banco Dados"}],
+      // Nível 5
+      [{q: "API é...?", a: ["Interface","Hardware"], c: "Interface"},
+       {q: "Docker é para...?", a: ["Containers","Navegação"], c: "Containers"},
+       {q: "React é da...?", a: ["Meta","Google"], c: "Meta"},
+       {q: "DOM é árvore?", a: ["Sim","Não"], c: "Sim"}]
+    ];
+
+    this.currentQuestionsSet = [];
+    this.init();
+  }
+
+  init() {
+    document.querySelectorAll(".role-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        this.selectedRole = btn.textContent.trim();
+        this.startGame();
+      });
+    });
+  }
+
+  startGame() {
+    this.startScreen.style.display = "none";
+    this.quizScreen.style.display = "block";
+    this.shuffleQuestions();
+    this.loadQuestion();
+  }
+
+  shuffleQuestions() {
+    this.currentQuestionsSet = [...this.allQuestions[this.currentLevel]]
+      .sort(() => Math.random() - 0.5);
+  }
+
+  loadQuestion() {
+    this.canAnswer = true;
+    this.answer1.disabled = false;
+    this.answer2.disabled = false;
+    clearInterval(this.timer);
+
+    const qData = this.currentQuestionsSet[this.currentQuestionIndex];
+    this.questionText.textContent = qData.q;
+
+    const shuffledAns = [...qData.a].sort(() => Math.random() - 0.5);
+    this.answer1.textContent = shuffledAns[0];
+    this.answer2.textContent = shuffledAns[1];
+
+    this.answer1.onclick = () => this.handleAnswer(shuffledAns[0]);
+    this.answer2.onclick = () => this.handleAnswer(shuffledAns[1]);
+
+    this.updateUI();
+    this.startTimer();
+  }
+
+  startTimer() {
+    let timeLimit = this.levels[this.currentLevel].time;
+    let timeLeft = timeLimit;
+    this.timerBar.style.width = "100%";
+
+    this.timer = setInterval(() => {
+      timeLeft--;
+      this.timerBar.style.width = `${(timeLeft / timeLimit) * 100}%`;
+      if (timeLeft <= 0) {
+        clearInterval(this.timer);
+        this.handleAnswer(null); 
+      }
+    }, 1000);
+  }
+
+  handleAnswer(selected) {
+    if (!this.canAnswer) return;
+    this.canAnswer = false;
+    this.answer1.disabled = true;
+    this.answer2.disabled = true;
+    clearInterval(this.timer);
+
+    const correct = this.currentQuestionsSet[this.currentQuestionIndex].c;
+
+    if (selected === correct) {
+      this.score += 100;
+    } else {
+      this.score -= 50; 
+    }
+
+    this.currentQuestionIndex++;
+    
+    setTimeout(() => {
+      if (this.currentQuestionIndex >= this.currentQuestionsSet.length) {
+        this.checkLevel();
+      } else {
+        this.loadQuestion();
+      }
+    }, 500);
+  }
+
+  checkLevel() {
+    const req = this.levels[this.currentLevel].required;
+
+    if (this.score >= req) {
+      this.currentLevel++;
+      this.currentQuestionIndex = 0;
+
+      if (this.currentLevel >= this.levels.length) {
+        this.endGame(true);
+      } else {
+        this.showOverlay("🚀 Nível Concluído!", `Prepare-se para o nível ${this.currentLevel + 1}`, false);
+        setTimeout(() => {
+          this.hideOverlay();
+          this.shuffleQuestions();
+          this.loadQuestion();
+        }, 2000);
+      }
+    } else {
+      this.endGame(false);
+    }
+  }
+
+  endGame(win) {
+    if (win) {
+      let msg = this.selectedRole.includes("Líder") ? "Protocolos HTTPS" : 
+                (this.selectedRole.includes("1") ? "GET, POST, PUT" : "PATCH, DELETE, HEAD");
+      
+      this.overlayTitle.style.color = "#22c55e"; // Verde para vitória
+      this.showOverlay(
+          "🏆 VITÓRIA!", 
+          `Missão da sua classe cumprida: <strong>${msg}</strong><br><br>O seu código de acesso é:<br><span class="senha-destaque">PALCO22</span>`, 
+          true
+      );
+      this.overlayBtn.innerText = "JOGAR NOVAMENTE";
+    } else {
+      this.overlayTitle.style.color = "#ef4444"; // Vermelho para derrota
+      this.showOverlay("💀 GAME OVER", `Faltou pouco! Você precisava de ${this.levels[this.currentLevel].required} pontos para avançar.`, true);
+      this.overlayBtn.innerText = "TENTAR NOVAMENTE";
+    }
+  }
+
+  updateUI() {
+    this.levelText.textContent = this.currentLevel + 1;
+    this.scoreText.textContent = this.score;
+    this.requiredText.textContent = this.levels[this.currentLevel].required;
+  }
+
+  showOverlay(t, txt, showButton) {
+    this.overlayTitle.innerHTML = t;
+    this.overlayText.innerHTML = txt;
+    this.overlayBtn.style.display = showButton ? "block" : "none";
+    this.overlay.classList.add("active");
+  }
+
+  hideOverlay() { this.overlay.classList.remove("active"); }
+}
+
+new SpeedQuiz();
+</script>
+</body>
+</html>
