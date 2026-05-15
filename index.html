@@ -270,31 +270,31 @@ class SpeedQuiz {
     this.canAnswer = true;
 
     this.allQuestions = [
-      // Nível 1
-      [{q: "Qual planeta é o vermelho?", a: ["Marte","Júpiter"], c: "Marte"},
-       {q: "2 + 2 é?", a: ["4","22"], c: "4"},
-       {q: "Animal que late?", a: ["Cachorro","Gato"], c: "Cachorro"},
-       {q: "O Sol é uma...?", a: ["Estrela","Planeta"], c: "Estrela"}],
-      // Nível 2
-      [{q: "Linguagem da Web?", a: ["JavaScript","C++"], c: "JavaScript"},
-       {q: "HTML é para...?", a: ["Estrutura","Estilo"], c: "Estrutura"},
-       {q: "CSS é para...?", a: ["Estilo","Lógica"], c: "Estilo"},
-       {q: "Maior oceano?", a: ["Pacífico","Índico"], c: "Pacífico"}],
-      // Nível 3... 
-      [{q: "CPU significa?", a: ["Processamento","Memória"], c: "Processamento"},
-       {q: "RAM é volátil?", a: ["Sim","Não"], c: "Sim"},
-       {q: "1 Byte tem...?", a: ["8 bits","10 bits"], c: "8 bits"},
-       {q: "Criador do JS?", a: ["Brendan Eich","Bill Gates"], c: "Brendan Eich"}],
-      // Nível 4
-      [{q: "Git é para...?", a: ["Versão","Design"], c: "Versão"},
-       {q: "JSON é...?", a: ["Dados","Imagem"], c: "Dados"},
-       {q: "O que é um Loop?", a: ["Repetição","Decisão"], c: "Repetição"},
-       {q: "SQL é para...?", a: ["Banco Dados","Editor Texto"], c: "Banco Dados"}],
-      // Nível 5
-      [{q: "API é...?", a: ["Interface","Hardware"], c: "Interface"},
-       {q: "Docker é para...?", a: ["Containers","Navegação"], c: "Containers"},
-       {q: "React é da...?", a: ["Meta","Google"], c: "Meta"},
-       {q: "DOM é árvore?", a: ["Sim","Não"], c: "Sim"}]
+      // Nível 1 - Básico: HTTP e Ferramentas
+      [{q: "Qual método HTTP busca dados?", a: ["GET","POST"], c: "GET"},
+       {q: "Para que serve o Jest?", a: ["Testes em JS","Estilizar CSS"], c: "Testes em JS"},
+       {q: "O que TDD significa?", a: ["Test Driven Development","Time Driven Design"], c: "Test Driven Development"},
+       {q: "Formato comum de resposta em API?", a: ["JSON","SQL"], c: "JSON"}],
+      // Nível 2 - Intermediário: Verbos e Cypress
+      [{q: "Qual verbo atualiza dados parcialmente?", a: ["PATCH","PUT"], c: "PATCH"},
+       {q: "Status 404 significa?", a: ["Not Found","Bad Request"], c: "Not Found"},
+       {q: "O Cypress foca em testes de...?", a: ["E2E (End-to-End)","Banco de Dados"], c: "E2E (End-to-End)"},
+       {q: "No Jest, como validamos igualdade?", a: ["expect().toBe()","assert().is()"], c: "expect().toBe()"}],
+      // Nível 3 - Avançado: Status e Mocks
+      [{q: "O status 201 indica que o recurso foi...?", a: ["Criado (Created)","Encontrado (OK)"], c: "Criado (Created)"},
+       {q: "O que é um 'Mock' em testes?", a: ["Simulação de dados","Criptografia"], c: "Simulação de dados"},
+       {q: "Fetch API no JS retorna uma...?", a: ["Promise","String"], c: "Promise"},
+       {q: "Qual método envia dados para criar um recurso?", a: ["POST","DELETE"], c: "POST"}],
+      // Nível 4 - Expert: Cabeçalhos e Bibliotecas
+      [{q: "CORS previne requisições de...?", a: ["Origens diferentes","Mesma origem"], c: "Origens diferentes"},
+       {q: "Onde enviamos o token Bearer na API?", a: ["Header Authorization","Body do GET"], c: "Header Authorization"},
+       {q: "O React Testing Library testa com foco no...?", a: ["Comportamento do usuário","Código interno do React"], c: "Comportamento do usuário"},
+       {q: "Status 500 indica erro no...?", a: ["Servidor (Server)","Cliente (Client)"], c: "Servidor (Server)"}],
+      // Nível 5 - Mestre: Conceitos Aprofundados
+      [{q: "API significa...?", a: ["Application Programming Interface","Automated Process Integration"], c: "Application Programming Interface"},
+       {q: "Em testes, o que faz um 'Spy'?", a: ["Monitora chamadas a funções","Trava a execução do código"], c: "Monitora chamadas a funções"},
+       {q: "GraphQL resolve principalmente o problema de...?", a: ["Overfetching/Underfetching","Lentidão do Banco de Dados"], c: "Overfetching/Underfetching"},
+       {q: "O que é 'Snapshot Testing'?", a: ["Compara a estrutura renderizada (UI)","Tira um print screen real da tela"], c: "Compara a estrutura renderizada (UI)"}]
     ];
 
     this.currentQuestionsSet = [];
